@@ -102,7 +102,7 @@
       border-bottom: 1px solid var(--border-2); transition: box-shadow .3s;
     }
     .header.scrolled { box-shadow: 0 4px 24px rgba(180,100,110,.08); }
-    .header__inner { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; min-height: 68px; }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem; min-height: 68px; }
 
     .logo { display: flex; align-items: center; gap: .875rem; }
     .logo__mark {
@@ -196,15 +196,15 @@
       background: rgba(255,255,255,.88); backdrop-filter: blur(12px);
       border: 1px solid rgba(181,114,126,.15); border-radius: .875rem; padding: 1rem 1.125rem;
     }
-    .hero__photo-name { font-family: 'Libre Baskerville', serif; font-size: 1.075rem; font-weight: 700; color: var(--text); }
-    .hero__photo-sub { font-size: .77rem; color: var(--rose); font-weight: 600; margin-top: .15rem; }
+    .hero__photo-name { font-family: 'Libre Baskerville', serif; font-size: 1.075rem; font-weight: 500; color: var(--text); }
+    .hero__photo-sub { font-size: .77rem; color: var(--rose); font-weight: 500; margin-top: .15rem; margin-left: 2px; }
     .hero__years-pill {
       position: absolute; top: 1.5rem; right: -1rem;
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 1rem; padding: .875rem 1.25rem;
       box-shadow: var(--shadow-md); text-align: center; z-index: 2;
     }
-    .hero__years-num { font-family: 'Libre Baskerville', serif; font-size: 2rem; font-weight: 700; color: var(--rose-dark); line-height: 1; display: block; }
+    .hero__years-num { font-family: 'Libre Baskerville', serif; font-size: 2rem; font-weight: 500; color: var(--rose-dark); line-height: 1; display: block; }
     .hero__years-label { font-size: .68rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .07em; }
 
     /* ---- SOBRE ---- */
@@ -227,27 +227,74 @@
       box-shadow: var(--shadow-md); z-index: 2; min-width: 130px;
     }
     .sobre__deco-card strong { font-family: 'Libre Baskerville', serif; font-size: 1.625rem; color: var(--rose); display: block; line-height: 1; }
-    .sobre__deco-card span { font-size: .72rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .07em; }
+    .sobre__deco-card span { font-size: .72rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: .07em; margin-left: 2px;}
 
     .sobre__tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0; }
     .sobre__tag { padding: .3rem .875rem; border-radius: 2rem; background: var(--rose-pale); border: 1px solid var(--rose-light); font-size: .75rem; font-weight: 600; color: var(--rose-dark); }
 
-    .sobre__stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: .875rem; overflow: hidden; margin-top: 2rem; }
-    .sobre__stat { background: var(--bg-warm); padding: 1.25rem .75rem; text-align: center; }
-    .sobre__stat strong { font-family: 'Libre Baskerville', serif; font-size: 2rem; font-weight: 400; color: var(--rose); display: block; line-height: 1; margin-bottom: .2rem; }
-    .sobre__stat span { font-size: .72rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+    /* ── FIX 2 · Sobre title — inline "anos" badge ── */
+    .sobre-title-block { margin-bottom: 0; }
+    .sobre-title-eyebrow {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: .5rem;
+    }
+    .sobre-title-main {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 400; line-height: 1.2;
+      color: var(--text); letter-spacing: -.01em;
+    }
+    .sobre-title-main em { font-style: italic; color: var(--rose); }
+
+    /* ── FIX 3 · Stats row — uniform ── */
+    .sobre__stat-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; background: var(--border);
+      border: 1px solid var(--border); border-radius: .875rem;
+      overflow: hidden; margin-top: 2rem;
+    }
+    .sobre__stat {
+      background: var(--bg-warm);
+      padding: 1.375rem .75rem;
+      text-align: center;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: .25rem;
+    }
+    /* separator between cells */
+    .sobre__stat + .sobre__stat { border-left: 1px solid var(--border); }
+
+    .sobre__stat-value {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2rem; font-weight: 400;
+      color: var(--rose); line-height: 1;
+      display: flex; align-items: baseline; gap: .05em;
+    }
+    .sobre__stat-value .stat-num { font-size: 2rem; }
+    .sobre__stat-value .stat-suffix {
+      font-size: 1.25rem;
+      font-style: normal;
+      color: var(--rose-2);
+      margin-left: .05em;
+    }
+    .sobre__stat-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: .68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .1em;
+      color: var(--text-muted);
+    }
 
     /* ---- TREATMENTS ---- */
     .treatments-section { padding: 5.5rem 0; background: var(--bg); }
 
-    /* ---- MOBILE: accordion stacked ---- */
     .treatments-layout {
       border: 1px solid var(--border);
       border-radius: 1.25rem; overflow: hidden; box-shadow: var(--shadow-sm);
       background: var(--surface);
     }
 
-    /* shared nav item */
     .treatments-nav { background: var(--surface); }
     .treatment-item { border-bottom: 1px solid var(--border-2); }
     .treatment-item:last-child { border-bottom: none; }
@@ -281,9 +328,8 @@
 
     .treatment-trigger__label { flex: 1; min-width: 0; }
     .treatment-trigger__title { font-size: .9rem; font-weight: 600; color: var(--text); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .treatment-trigger__sub { font-size: .72rem; color: var(--text-muted); display: block; margin-top: .1rem; }
+    .treatment-trigger__sub { font-size: .72rem; color: var(--text-muted); display: block; margin-top: .1rem; font-weight: 600;}
 
-    /* Mobile chevron (replaces arrow on mobile) */
     .treatment-trigger__chevron {
       flex-shrink: 0; width: 20px; height: 20px;
       display: flex; align-items: center; justify-content: center;
@@ -292,19 +338,14 @@
     .treatment-trigger__chevron svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; }
     .treatment-trigger.active .treatment-trigger__chevron { transform: rotate(180deg); color: var(--rose); }
 
-    /* Mobile inline panel (accordion drawer) */
     .treatment-drawer {
       max-height: 0; overflow: hidden;
       transition: max-height .4s cubic-bezier(.4,0,.2,1), opacity .3s ease;
       opacity: 0; background: var(--bg-warm);
       border-top: 1px solid var(--border-2);
     }
-    .treatment-drawer.open {
-      max-height: 700px; opacity: 1;
-    }
-    .treatment-drawer__inner {
-      padding: 1.5rem 1.25rem 1.75rem;
-    }
+    .treatment-drawer.open { max-height: 700px; opacity: 1; }
+    .treatment-drawer__inner { padding: 1.5rem 1.25rem 1.75rem; }
 
     .treatment-drawer__icon {
       width: 44px; height: 44px; border-radius: .75rem;
@@ -327,12 +368,10 @@
       background: var(--rose); flex-shrink: 0; margin-top: .42rem;
     }
 
-    /* Desktop: side-by-side — hide drawers, show right panel */
     .treatment-trigger__arrow { display: none; }
 
-    /* Right panel — desktop only */
     .treatments-panel {
-      display: none; /* hidden on mobile */
+      display: none;
       background: linear-gradient(135deg, var(--bg-warm) 0%, var(--bg-section) 100%);
       border-left: 1px solid var(--border);
       position: relative; overflow: hidden; min-height: 500px;
@@ -475,11 +514,35 @@
     /* ---- RESPONSIVE ---- */
     @media (min-width: 768px) {
       .nav__toggle { display: none; }
-      .nav__list { position: static; width: auto; height: auto; background: transparent; border: none; padding: 0; box-shadow: none; display: flex; gap: 1.75rem; flex-direction: row; align-items: center; }
-      .nav__list li { margin: 0; }
+
+      /* ── FIX 1 · Nav CTA — alinhamento correto ── */
+      .nav__list {
+        position: static; width: auto; height: auto;
+        background: transparent; border: none; padding: 0; box-shadow: none;
+        display: flex; gap: 1.75rem; flex-direction: row;
+        align-items: center; /* centraliza verticalmente todos os itens */
+      }
+      .nav__list li { margin: 0; display: flex; align-items: center; }
       .nav__list a { font-size: .875rem; padding: .25rem 0; }
       .nav__list a:hover { padding-left: 0; color: var(--rose); }
-      .nav-cta { padding: .55rem 1.25rem !important; }
+
+      /* CTA alinhado como pill dentro do flex row */
+      .nav__list .nav-cta {
+        margin-top: 0 !important; /* remove offset do mobile */
+        background: var(--rose-dark); color: #fff !important;
+        padding: .5rem 1.25rem !important;
+        border-radius: .375rem;
+        font-size: .825rem; font-weight: 600;
+        line-height: 1; /* garante altura consistente */
+        display: inline-flex; align-items: center;
+        transition: background .2s, transform .2s;
+      }
+      .nav__list .nav-cta:hover {
+        background: var(--rose) !important;
+        color: #fff !important;
+        padding-left: 1.25rem !important;
+        transform: translateY(-1px);
+      }
 
       .hero__grid { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
       .hero__actions { flex-direction: row; }
@@ -523,7 +586,8 @@
   <header class="header" id="header">
     <div class="header__inner container">
       <a href="#" class="logo">
-        <div class="logo__mark">PT</div>
+        
+        <img class="logo__mark" src="images/paris.jpg" alt="paris">
         <div class="logo__copy">
           <span class="logo__name">Dra. Patrícia Tolentino</span>
           <span class="logo__spec">Periodontia · Cirurgias</span>
@@ -569,15 +633,8 @@
 
         <div class="hero__photo-col reveal reveal--d1">
           <div class="hero__photo-shell">
-            <!--
-              TROCAR PELA FOTO REAL:
-              <img src="patricia.jpg" alt="Dra. Patrícia Tolentino" />
-            -->
             <div class="hero__photo-placeholder">
-              <svg viewBox="0 0 180 240" width="150" fill="none">
-                <ellipse cx="90" cy="75" rx="42" ry="50" fill="#b5727e"/>
-                <path d="M10 240c0-44.18 35.82-80 80-80s80 35.82 80 80" fill="#b5727e"/>
-              </svg>
+              <img src="images/fotoprincipal.jpg" alt="Dra. Patrícia Tolentino" />
             </div>
             <div class="hero__photo-overlay"></div>
             <div class="hero__years-pill">
@@ -600,15 +657,8 @@
 
         <div class="sobre__img-wrap reveal">
           <div class="sobre__img-frame">
-            <!--
-              TROCAR PELA FOTO DO CONSULTÓRIO:
-              <img src="sobre.jpg" alt="Dra. Patrícia no consultório" />
-            -->
             <div class="sobre__img-placeholder">
-              <svg viewBox="0 0 180 200" width="120" fill="none" opacity=".15">
-                <rect x="55" y="30" width="70" height="80" rx="35" fill="#b5727e"/>
-                <path d="M15 200c0-41.42 33.58-75 75-75s75 33.58 75 75" fill="#b5727e"/>
-              </svg>
+              <img src="images/seria.jpg" alt="Dra. Patrícia no consultório" />
             </div>
           </div>
           <div class="sobre__deco-card">
@@ -619,7 +669,12 @@
 
         <div class="reveal reveal--d1">
           <p class="kicker">Sobre mim</p>
-          <h2 class="section-title">+16 anos <em>dedicados</em><br/>à Odontologia</h2>
+
+          <!-- FIX 2 · título limpo sem o + colado no H2 -->
+          <h2 class="section-title sobre-title-main">
+            16 anos <em>dedicados</em><br/>à odontologia
+          </h2>
+
           <div class="heading-rule"><span></span></div>
           <p>Sou a Dra. Patrícia Tolentino, cirurgiã-dentista formada pela Unesp, especialista em Ortodontia, Saúde da Família e Periodontia, com vários cursos de atualização e aperfeiçoamento em cirurgias periodontais.</p>
           <p>Meu tratamento é individualizado, com diagnóstico preciso, técnica, embasamento científico e cuidado real. Afinal, <strong>saúde da boca e do corpo não se separam.</strong></p>
@@ -633,16 +688,26 @@
             <span class="sobre__tag">PM-SP</span>
           </div>
 
+          <!-- FIX 3 · Stats uniformes -->
           <div class="sobre__stat-row">
             <div class="sobre__stat">
-              <strong><span class="counter" data-target="16">0</span>+</strong>
-              <span>Anos</span>
+              <div class="sobre__stat-value">
+                <span class="stat-num counter" data-target="16">16</span>
+                <span class="stat-suffix">+</span>
+              </div>
+              <span class="sobre__stat-label">TEMPO DE CARREIRA</span>
             </div>
             <div class="sobre__stat">
-              <strong>3</strong><span>Especializações</span>
+              <div class="sobre__stat-value">
+                <span class="stat-num">3</span>
+              </div>
+              <span class="sobre__stat-label">Especializações</span>
             </div>
             <div class="sobre__stat">
-              <strong>∞</strong><span>Cuidado</span>
+              <div class="sobre__stat-value">
+                <span class="stat-num" style="font-size:1.875rem;line-height:1;">∞</span>
+              </div>
+              <span class="sobre__stat-label">Dedicação</span>
             </div>
           </div>
         </div>
@@ -663,7 +728,6 @@
 
         <div class="treatments-layout reveal reveal--d1">
 
-          <!-- Left: nav list (desktop) / accordion (mobile) -->
           <div class="treatments-nav">
 
             <div class="treatment-item">
@@ -840,14 +904,13 @@
               </div>
             </div>
 
-          </div><!-- /treatments-nav -->
+          </div>
 
-          <!-- Right: content panels -->
+          <!-- Right panels (desktop) -->
           <div class="treatments-panel">
-
             <div class="treatment-panel active" id="t1">
               <div>
-                <div class="treatment-panel__num">01</div>
+                
                 <div class="treatment-panel__icon-big"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10" stroke-linecap="round"/><path d="M8 13s1.5 2 4 2 4-2 4-2" stroke-linecap="round"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-linecap="round" stroke-width="2"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-linecap="round" stroke-width="2"/></svg></div>
                 <h3 class="treatment-panel__title">Recessões Gengivais — Cirurgias de Enxertos</h3>
                 <p class="treatment-panel__desc">O enxerto gengival é indicado quando a gengiva recua, expondo a raiz dos dentes. Recupera a estética, protege contra sensibilidade e previne perda dental.</p>
@@ -858,12 +921,9 @@
                   <li>Resultado natural, estético e duradouro</li>
                 </ul>
               </div>
-              <a href="#contato" class="btn btn--primary" style="align-self:flex-start;">Agendar avaliação →</a>
             </div>
-
             <div class="treatment-panel" id="t2">
               <div>
-                <div class="treatment-panel__num">02</div>
                 <div class="treatment-panel__icon-big"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round"/></svg></div>
                 <h3 class="treatment-panel__title">Aumento de Coroa Clínica</h3>
                 <p class="treatment-panel__desc">Cirurgia essencial <em>antes</em> de lentes de contato, facetas ou próteses. Expõe maior estrutura dental, garantindo base sólida e longevidade para o trabalho restaurador.</p>
@@ -874,12 +934,9 @@
                   <li>Garante longevidade e estética perfeita</li>
                 </ul>
               </div>
-              <a href="#contato" class="btn btn--primary" style="align-self:flex-start;">Agendar avaliação →</a>
             </div>
-
             <div class="treatment-panel" id="t3">
               <div>
-                <div class="treatment-panel__num">03</div>
                 <div class="treatment-panel__icon-big"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
                 <h3 class="treatment-panel__title">Sorriso Gengival — Gengivoplastia</h3>
                 <p class="treatment-panel__desc">Excesso de gengiva aparecendo ao sorrir? A gengivoplastia remodela o contorno gengival revelando dentes mais proporcionais e um sorriso harmonioso.</p>
@@ -890,12 +947,9 @@
                   <li>Resultado imediato e definitivo</li>
                 </ul>
               </div>
-              <a href="#contato" class="btn btn--primary" style="align-self:flex-start;">Agendar avaliação →</a>
             </div>
-
             <div class="treatment-panel" id="t4">
               <div>
-                <div class="treatment-panel__num">04</div>
                 <div class="treatment-panel__icon-big"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14" stroke-linecap="round"/></svg></div>
                 <h3 class="treatment-panel__title">Profilaxias e Raspagens Periodontais</h3>
                 <p class="treatment-panel__desc">Base do tratamento periodontal: remove biofilme e cálculo que causam inflamação e perda óssea, controlando a doença periodontal de forma efetiva.</p>
@@ -906,12 +960,9 @@
                   <li>Redução de sangramento e inflamação</li>
                 </ul>
               </div>
-              <a href="#contato" class="btn btn--primary" style="align-self:flex-start;">Agendar avaliação →</a>
             </div>
-
             <div class="treatment-panel" id="t5">
               <div>
-                <div class="treatment-panel__num">05</div>
                 <div class="treatment-panel__icon-big"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 <h3 class="treatment-panel__title">Pré-Natal Odontológico</h3>
                 <p class="treatment-panel__desc">Alterações hormonais durante a gestação aumentam o risco de gengivite. O acompanhamento odontológico especializado protege mãe e bebê com tratamento seguro.</p>
@@ -922,12 +973,9 @@
                   <li>Orientação de higiene para gestantes</li>
                 </ul>
               </div>
-              <a href="#contato" class="btn btn--primary" style="align-self:flex-start;">Agendar avaliação →</a>
             </div>
-
             <div class="treatment-panel" id="t6">
               <div>
-                <div class="treatment-panel__num">06</div>
                 <div class="treatment-panel__icon-big"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M9 12l2 2 4-4M7 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3h6v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V3z" stroke-linecap="round"/></svg></div>
                 <h3 class="treatment-panel__title">Manutenção Periodontal</h3>
                 <p class="treatment-panel__desc">Após o tratamento periodontal, a manutenção regular é indispensável para preservar os resultados e garantir saúde gengival em longo prazo.</p>
@@ -938,12 +986,10 @@
                   <li>Prevenção de recidivas</li>
                 </ul>
               </div>
-              <a href="#contato" class="btn btn--primary" style="align-self:flex-start;">Agendar avaliação →</a>
             </div>
+          </div>
 
-          </div><!-- /treatments-panel -->
-        </div><!-- /treatments-layout -->
-
+        </div>
       </div>
     </section>
 
@@ -951,9 +997,9 @@
     <section class="mission-band">
       <div class="container">
         <div class="mission-band__inner reveal">
-          <p class="kicker" style="color:rgba(255,255,255,.5);justify-content:center;margin-bottom:1.5rem;">Minha Missão</p>
+          <!-- <p class="kicker" style="color:rgba(255,255,255,.5);justify-content:center;margin-bottom:1.5rem;">Minha Missão</p> -->
           <blockquote>
-            "Meu atendimento vai muito além da estética — cuido da <em>base da sua saúde bucal</em> para que, além de sorrir, você possa <em>viver melhor</em>."
+            "Meu atendimento vai muito além da estética, cuido da <em>base da sua saúde bucal</em> para que, além de sorrir, você possa <em>viver melhor</em>."
           </blockquote>
           <div class="mission-band__sig">
             <div class="mission-band__sig-line"></div>
@@ -971,7 +1017,6 @@
           <p class="kicker" style="justify-content:center;">Dúvidas comuns</p>
           <h2 class="section-title">Perguntas frequentes</h2>
         </div>
-
         <div class="faq-grid">
           <details class="faq-item reveal" open>
             <summary>Bactérias bucais podem cair na corrente sanguínea?
@@ -1018,7 +1063,6 @@
             <div class="heading-rule"><span></span></div>
             <p style="color:var(--text-muted);">Agende sua avaliação e receba um diagnóstico individualizado com cuidado real. Respondemos em até 1 dia útil.</p>
           </div>
-
           <div class="contact-chip-list">
             <div class="contact-chip">
               <div class="contact-chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke-linecap="round"/><circle cx="12" cy="9" r="2.5"/></svg></div>
@@ -1033,7 +1077,6 @@
               <span>Falar no WhatsApp</span>
             </a>
           </div>
-
           <a href="https://instagram.com/" target="_blank" class="insta-block">
             <div class="insta-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round" stroke-width="2"/></svg></div>
             <div>
@@ -1047,7 +1090,6 @@
         <div class="contact-form-card reveal reveal--d1">
           <h3>Solicitar avaliação</h3>
           <p>Diagnóstico individualizado. Respondemos em até 1 dia útil.</p>
-
           <form class="contact__form">
             <div class="form-row" style="grid-template-columns:1fr 1fr;">
               <div class="form-group">
@@ -1118,7 +1160,7 @@
     });
 
     // Mobile menu
-    const tog  = document.getElementById('navToggle');
+    const tog   = document.getElementById('navToggle');
     const nList = document.getElementById('navList');
     tog.addEventListener('click', () => {
       const isOpen = nList.style.right === '0px';
@@ -1167,28 +1209,21 @@
     }, { threshold: .5 });
     document.querySelectorAll('.counter').forEach(el => co.observe(el));
 
-    // Treatments: dual-mode (accordion on mobile, side panel on desktop)
+    // Treatments: dual-mode
     const isMobile = () => window.innerWidth < 768;
-
     document.querySelectorAll('.treatment-trigger').forEach(trigger => {
       trigger.addEventListener('click', () => {
         const id = trigger.dataset.target;
-
         if (isMobile()) {
-          // Accordion mode
           const drawer = document.getElementById('d-' + id);
           const isOpen = drawer && drawer.classList.contains('open');
-
-          // Close all
           document.querySelectorAll('.treatment-trigger').forEach(t => t.classList.remove('active'));
           document.querySelectorAll('.treatment-drawer').forEach(d => d.classList.remove('open'));
-
           if (!isOpen) {
             trigger.classList.add('active');
             if (drawer) drawer.classList.add('open');
           }
         } else {
-          // Desktop split-panel mode
           document.querySelectorAll('.treatment-trigger').forEach(t => t.classList.remove('active'));
           document.querySelectorAll('.treatment-panel').forEach(p => p.classList.remove('active'));
           trigger.classList.add('active');
@@ -1224,8 +1259,6 @@
       }
       e.target.value = v;
     });
-
-    console.log('🌸 Dra. Patrícia Tolentino — carregado!');
   </script>
 </body>
 </html>
