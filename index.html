@@ -240,32 +240,34 @@
     /* ---- TREATMENTS ---- */
     .treatments-section { padding: 5.5rem 0; background: var(--bg); }
 
+    /* ---- MOBILE: accordion stacked ---- */
     .treatments-layout {
-      display: grid; border: 1px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 1.25rem; overflow: hidden; box-shadow: var(--shadow-sm);
+      background: var(--surface);
     }
 
-    /* Left: list */
+    /* shared nav item */
     .treatments-nav { background: var(--surface); }
     .treatment-item { border-bottom: 1px solid var(--border-2); }
     .treatment-item:last-child { border-bottom: none; }
 
     .treatment-trigger {
       width: 100%; display: flex; align-items: center; gap: .875rem;
-      padding: 1.25rem 1.375rem; cursor: pointer; background: transparent;
+      padding: 1.125rem 1.25rem; cursor: pointer; background: transparent;
       border: none; font-family: inherit; text-align: left; transition: background .2s;
       position: relative;
     }
     .treatment-trigger:hover { background: var(--bg-warm); }
     .treatment-trigger.active { background: var(--rose-pale); }
     .treatment-trigger.active::after {
-      content: ''; position: absolute; right: 0; top: 0; bottom: 0;
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
       width: 3px; background: var(--rose-dark);
     }
 
     .treatment-trigger__num {
       font-family: 'Libre Baskerville', serif; font-size: .8rem;
-      color: var(--border); font-weight: 400; flex-shrink: 0; width: 22px;
+      color: var(--border); font-weight: 400; flex-shrink: 0; width: 20px;
     }
     .treatment-trigger.active .treatment-trigger__num { color: var(--rose); font-weight: 700; }
 
@@ -277,20 +279,63 @@
     .treatment-trigger.active .treatment-trigger__icon { background: var(--rose-dark); color: #fff; }
     .treatment-trigger__icon svg { width: 15px; height: 15px; stroke: currentColor; }
 
-    .treatment-trigger__label { flex: 1; }
-    .treatment-trigger__title { font-size: .9rem; font-weight: 600; color: var(--text); display: block; }
-    .treatment-trigger__sub { font-size: .75rem; color: var(--text-muted); display: block; margin-top: .1rem; }
+    .treatment-trigger__label { flex: 1; min-width: 0; }
+    .treatment-trigger__title { font-size: .9rem; font-weight: 600; color: var(--text); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .treatment-trigger__sub { font-size: .72rem; color: var(--text-muted); display: block; margin-top: .1rem; }
 
-    .treatment-trigger__arrow { flex-shrink: 0; color: var(--rose-light); font-size: .9rem; transition: all .25s; opacity: 0; }
-    .treatment-trigger:hover .treatment-trigger__arrow,
-    .treatment-trigger.active .treatment-trigger__arrow { opacity: 1; color: var(--rose); }
-    .treatment-trigger.active .treatment-trigger__arrow { transform: translateX(3px); }
+    /* Mobile chevron (replaces arrow on mobile) */
+    .treatment-trigger__chevron {
+      flex-shrink: 0; width: 20px; height: 20px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--rose-light); transition: transform .3s ease;
+    }
+    .treatment-trigger__chevron svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; }
+    .treatment-trigger.active .treatment-trigger__chevron { transform: rotate(180deg); color: var(--rose); }
 
-    /* Right: panel */
+    /* Mobile inline panel (accordion drawer) */
+    .treatment-drawer {
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s cubic-bezier(.4,0,.2,1), opacity .3s ease;
+      opacity: 0; background: var(--bg-warm);
+      border-top: 1px solid var(--border-2);
+    }
+    .treatment-drawer.open {
+      max-height: 700px; opacity: 1;
+    }
+    .treatment-drawer__inner {
+      padding: 1.5rem 1.25rem 1.75rem;
+    }
+
+    .treatment-drawer__icon {
+      width: 44px; height: 44px; border-radius: .75rem;
+      background: var(--rose-dark); display: flex; align-items: center; justify-content: center;
+      color: #fff; margin-bottom: 1.125rem; box-shadow: 0 4px 14px rgba(138,77,87,.22);
+    }
+    .treatment-drawer__icon svg { width: 20px; height: 20px; stroke: currentColor; }
+    .treatment-drawer__title {
+      font-family: 'Libre Baskerville', serif; font-size: 1.25rem;
+      font-weight: 400; color: var(--text); margin-bottom: .625rem; line-height: 1.3;
+    }
+    .treatment-drawer__desc { font-size: .9rem; color: var(--text-2); line-height: 1.8; margin-bottom: 1rem; }
+    .treatment-drawer__points { list-style: none; margin-bottom: 1.375rem; }
+    .treatment-drawer__points li {
+      display: flex; align-items: flex-start; gap: .5rem;
+      font-size: .85rem; color: var(--text-2); margin-bottom: .4rem;
+    }
+    .treatment-drawer__points li::before {
+      content: ''; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--rose); flex-shrink: 0; margin-top: .42rem;
+    }
+
+    /* Desktop: side-by-side — hide drawers, show right panel */
+    .treatment-trigger__arrow { display: none; }
+
+    /* Right panel — desktop only */
     .treatments-panel {
+      display: none; /* hidden on mobile */
       background: linear-gradient(135deg, var(--bg-warm) 0%, var(--bg-section) 100%);
-      border-top: 1px solid var(--border);
-      position: relative; overflow: hidden; min-height: 480px;
+      border-left: 1px solid var(--border);
+      position: relative; overflow: hidden; min-height: 500px;
     }
     .treatment-panel {
       position: absolute; inset: 0; padding: 2.25rem 2rem;
@@ -441,8 +486,12 @@
 
       .sobre__grid { grid-template-columns: 400px 1fr; }
 
-      .treatments-layout { grid-template-columns: 330px 1fr; }
-      .treatments-panel { border-top: none; border-left: 1px solid var(--border); }
+      .treatments-layout { display: grid; grid-template-columns: 330px 1fr; }
+      .treatments-panel { display: block; border-left: 1px solid var(--border); }
+      .treatment-drawer { display: none !important; }
+      .treatment-trigger__chevron { display: none; }
+      .treatment-trigger__arrow { display: block; }
+      .treatment-trigger.active::after { left: auto; right: 0; }
 
       .contact-grid { grid-template-columns: 1fr 1fr; align-items: start; }
       .contact-form-card { padding: 2.75rem; }
@@ -525,7 +574,10 @@
               <img src="patricia.jpg" alt="Dra. Patrícia Tolentino" />
             -->
             <div class="hero__photo-placeholder">
-               <img src="images/fotoprincipal.jpg" alt="Dra. Patrícia Tolentino" />
+              <svg viewBox="0 0 180 240" width="150" fill="none">
+                <ellipse cx="90" cy="75" rx="42" ry="50" fill="#b5727e"/>
+                <path d="M10 240c0-44.18 35.82-80 80-80s80 35.82 80 80" fill="#b5727e"/>
+              </svg>
             </div>
             <div class="hero__photo-overlay"></div>
             <div class="hero__years-pill">
@@ -611,7 +663,7 @@
 
         <div class="treatments-layout reveal reveal--d1">
 
-          <!-- Left: nav list -->
+          <!-- Left: nav list (desktop) / accordion (mobile) -->
           <div class="treatments-nav">
 
             <div class="treatment-item">
@@ -625,7 +677,22 @@
                   <span class="treatment-trigger__sub">Cirurgias de enxertos</span>
                 </span>
                 <span class="treatment-trigger__arrow">→</span>
+                <span class="treatment-trigger__chevron"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </button>
+              <div class="treatment-drawer open" id="d-t1">
+                <div class="treatment-drawer__inner">
+                  <div class="treatment-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10" stroke-linecap="round"/><path d="M8 13s1.5 2 4 2 4-2 4-2" stroke-linecap="round"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-linecap="round" stroke-width="2"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-linecap="round" stroke-width="2"/></svg></div>
+                  <h4 class="treatment-drawer__title">Recessões Gengivais — Cirurgias de Enxertos</h4>
+                  <p class="treatment-drawer__desc">O enxerto gengival é indicado quando a gengiva recua, expondo a raiz dos dentes. Recupera a estética, protege contra sensibilidade e previne perda dental.</p>
+                  <ul class="treatment-drawer__points">
+                    <li>Recuperação de gengiva perdida por recessão</li>
+                    <li>Proteção da raiz exposta contra sensibilidade</li>
+                    <li>Prevenção de progressão da perda óssea</li>
+                    <li>Resultado natural, estético e duradouro</li>
+                  </ul>
+                  <a href="#contato" class="btn btn--primary" style="font-size:.825rem;padding:.7rem 1.5rem;">Agendar avaliação →</a>
+                </div>
+              </div>
             </div>
 
             <div class="treatment-item">
@@ -639,7 +706,22 @@
                   <span class="treatment-trigger__sub">Pré lentes, facetas e próteses</span>
                 </span>
                 <span class="treatment-trigger__arrow">→</span>
+                <span class="treatment-trigger__chevron"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </button>
+              <div class="treatment-drawer" id="d-t2">
+                <div class="treatment-drawer__inner">
+                  <div class="treatment-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round"/></svg></div>
+                  <h4 class="treatment-drawer__title">Aumento de Coroa Clínica</h4>
+                  <p class="treatment-drawer__desc">Cirurgia essencial <em>antes</em> de lentes de contato, facetas ou próteses. Expõe maior estrutura dental, garantindo base sólida e longevidade.</p>
+                  <ul class="treatment-drawer__points">
+                    <li>Exposição de maior estrutura dental</li>
+                    <li>Preparo para lentes de contato e facetas</li>
+                    <li>Preparo para coroas e próteses fixas</li>
+                    <li>Garante longevidade e estética perfeita</li>
+                  </ul>
+                  <a href="#contato" class="btn btn--primary" style="font-size:.825rem;padding:.7rem 1.5rem;">Agendar avaliação →</a>
+                </div>
+              </div>
             </div>
 
             <div class="treatment-item">
@@ -653,7 +735,22 @@
                   <span class="treatment-trigger__sub">Gengivoplastia</span>
                 </span>
                 <span class="treatment-trigger__arrow">→</span>
+                <span class="treatment-trigger__chevron"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </button>
+              <div class="treatment-drawer" id="d-t3">
+                <div class="treatment-drawer__inner">
+                  <div class="treatment-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+                  <h4 class="treatment-drawer__title">Sorriso Gengival — Gengivoplastia</h4>
+                  <p class="treatment-drawer__desc">Excesso de gengiva aparecendo ao sorrir? A gengivoplastia remodela o contorno gengival revelando dentes mais proporcionais e um sorriso harmonioso.</p>
+                  <ul class="treatment-drawer__points">
+                    <li>Correção do excesso de gengiva ao sorrir</li>
+                    <li>Harmonização das proporções do sorriso</li>
+                    <li>Recuperação rápida e confortável</li>
+                    <li>Resultado imediato e definitivo</li>
+                  </ul>
+                  <a href="#contato" class="btn btn--primary" style="font-size:.825rem;padding:.7rem 1.5rem;">Agendar avaliação →</a>
+                </div>
+              </div>
             </div>
 
             <div class="treatment-item">
@@ -667,7 +764,22 @@
                   <span class="treatment-trigger__sub">Tratamento periodontal</span>
                 </span>
                 <span class="treatment-trigger__arrow">→</span>
+                <span class="treatment-trigger__chevron"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </button>
+              <div class="treatment-drawer" id="d-t4">
+                <div class="treatment-drawer__inner">
+                  <div class="treatment-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14" stroke-linecap="round"/></svg></div>
+                  <h4 class="treatment-drawer__title">Profilaxias e Raspagens Periodontais</h4>
+                  <p class="treatment-drawer__desc">Base do tratamento periodontal: remove biofilme e cálculo que causam inflamação e perda óssea, controlando a doença periodontal de forma efetiva.</p>
+                  <ul class="treatment-drawer__points">
+                    <li>Remoção de cálculo supra e subgengival</li>
+                    <li>Controle de gengivite e periodontite</li>
+                    <li>Raspagem e aplainamento radicular</li>
+                    <li>Redução de sangramento e inflamação</li>
+                  </ul>
+                  <a href="#contato" class="btn btn--primary" style="font-size:.825rem;padding:.7rem 1.5rem;">Agendar avaliação →</a>
+                </div>
+              </div>
             </div>
 
             <div class="treatment-item">
@@ -681,7 +793,22 @@
                   <span class="treatment-trigger__sub">Cuidado durante a gestação</span>
                 </span>
                 <span class="treatment-trigger__arrow">→</span>
+                <span class="treatment-trigger__chevron"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </button>
+              <div class="treatment-drawer" id="d-t5">
+                <div class="treatment-drawer__inner">
+                  <div class="treatment-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                  <h4 class="treatment-drawer__title">Pré-Natal Odontológico</h4>
+                  <p class="treatment-drawer__desc">Alterações hormonais durante a gestação aumentam o risco de gengivite. O acompanhamento especializado protege mãe e bebê com tratamento seguro.</p>
+                  <ul class="treatment-drawer__points">
+                    <li>Controle de gengivite gestacional</li>
+                    <li>Tratamento seguro durante a gestação</li>
+                    <li>Prevenção de parto prematuro e baixo peso</li>
+                    <li>Orientação de higiene para gestantes</li>
+                  </ul>
+                  <a href="#contato" class="btn btn--primary" style="font-size:.825rem;padding:.7rem 1.5rem;">Agendar avaliação →</a>
+                </div>
+              </div>
             </div>
 
             <div class="treatment-item">
@@ -695,7 +822,22 @@
                   <span class="treatment-trigger__sub">Controle e prevenção</span>
                 </span>
                 <span class="treatment-trigger__arrow">→</span>
+                <span class="treatment-trigger__chevron"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </button>
+              <div class="treatment-drawer" id="d-t6">
+                <div class="treatment-drawer__inner">
+                  <div class="treatment-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M9 12l2 2 4-4M7 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3h6v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V3z" stroke-linecap="round"/></svg></div>
+                  <h4 class="treatment-drawer__title">Manutenção Periodontal</h4>
+                  <p class="treatment-drawer__desc">Após o tratamento periodontal, a manutenção regular preserva os resultados e garante saúde gengival em longo prazo.</p>
+                  <ul class="treatment-drawer__points">
+                    <li>Consultas de retorno individualizadas</li>
+                    <li>Monitoramento contínuo das condições periodontais</li>
+                    <li>Limpeza profissional periódica</li>
+                    <li>Prevenção de recidivas</li>
+                  </ul>
+                  <a href="#contato" class="btn btn--primary" style="font-size:.825rem;padding:.7rem 1.5rem;">Agendar avaliação →</a>
+                </div>
+              </div>
             </div>
 
           </div><!-- /treatments-nav -->
@@ -1025,14 +1167,34 @@
     }, { threshold: .5 });
     document.querySelectorAll('.counter').forEach(el => co.observe(el));
 
-    // Treatments interactive
+    // Treatments: dual-mode (accordion on mobile, side panel on desktop)
+    const isMobile = () => window.innerWidth < 768;
+
     document.querySelectorAll('.treatment-trigger').forEach(trigger => {
       trigger.addEventListener('click', () => {
-        document.querySelectorAll('.treatment-trigger').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.treatment-panel').forEach(p => p.classList.remove('active'));
-        trigger.classList.add('active');
-        const panel = document.getElementById(trigger.dataset.target);
-        if (panel) panel.classList.add('active');
+        const id = trigger.dataset.target;
+
+        if (isMobile()) {
+          // Accordion mode
+          const drawer = document.getElementById('d-' + id);
+          const isOpen = drawer && drawer.classList.contains('open');
+
+          // Close all
+          document.querySelectorAll('.treatment-trigger').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.treatment-drawer').forEach(d => d.classList.remove('open'));
+
+          if (!isOpen) {
+            trigger.classList.add('active');
+            if (drawer) drawer.classList.add('open');
+          }
+        } else {
+          // Desktop split-panel mode
+          document.querySelectorAll('.treatment-trigger').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.treatment-panel').forEach(p => p.classList.remove('active'));
+          trigger.classList.add('active');
+          const panel = document.getElementById(id);
+          if (panel) panel.classList.add('active');
+        }
       });
     });
 
